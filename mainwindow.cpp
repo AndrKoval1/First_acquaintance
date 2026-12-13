@@ -7,14 +7,12 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // 1. Связываем каждый чекбокс с его виджетом на форме
+    // связка чекбоксов с виджетом
     widgetMap[ui->checkBox]   = ui->timeEdit;
     widgetMap[ui->checkBox_2] = ui->progressBar;
     widgetMap[ui->checkBox_3] = ui->label;
 
-
-
-    // 2. Включаем галочки при запуске и подключаем все чекбоксы к одному слоту
+    // подключение чекбоксов к одному слоту
     for (QCheckBox *cb : widgetMap.keys()) {
         cb->setChecked(true);
         connect(cb, &QCheckBox::toggled, this, &MainWindow::onCheckBoxToggled);
@@ -44,10 +42,8 @@ void MainWindow::on_pushButton_clicked()
 
 void MainWindow::onCheckBoxToggled(bool checked)
 {
-    // Определяем, какой именно чекбокс нажал пользователь
     QCheckBox *senderCheckBox = qobject_cast<QCheckBox*>(sender());
 
-    // Показываем или прячем привязанный к нему виджет
     if (senderCheckBox && widgetMap.contains(senderCheckBox)) {
         widgetMap[senderCheckBox]->setVisible(checked);
     }
